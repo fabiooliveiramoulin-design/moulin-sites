@@ -1,0 +1,24 @@
+# Área do investidor: só vai ao repositório cifrada (priv/*.enc, gerada por build/privado.py)
+investir.html
+assets/viabilidade-dados.js
+assets/modelo-motor.js
+assets/viabilidade.js
+assets/rede.js
+build/investir_page.py
+build/investir.css
+build/viabilidade_dados.py
+build/mercado_e2.py
+build/dispositivos_modelo.py
+build/privado.py
+build/__pycache__/
+docs_inv/
+
+# chave dos documentos da área do investidor Help Farm (vai só como segredo HF_KEY no worker)
+build/hf_key.txt
+
+# material técnico confidencial: fica fora do repositório público
+build/analisador_nuvens/
+build/avaliador_trabalho/
+build/energia_fapija/
+build/precos_agro*/
+*.stl
