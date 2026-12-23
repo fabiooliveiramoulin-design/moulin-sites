@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Ilustração técnica provisória (sem texto, sem números e sem dados clínicos). Substitui img/central.webp até a foto definitiva. -->
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A2B25"/><stop offset="1" stop-color="#041512"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#3EE39A" stop-opacity=".2"/><stop offset="1" stop-color="#3EE39A" stop-opacity="0"/></radialGradient>
+<pattern id="gd" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" stroke="#3EE39A" stroke-opacity=".06"/></pattern>
+</defs>
+<path fill="url(#bg)" d="M0 0h1600v1000H0z"/><path fill="url(#gd)" d="M0 0h1600v1000H0z"/><circle cx="730" cy="500" r="430" fill="url(#gl)"/>
+<!-- ligações -->
+<g stroke="#3EE39A" stroke-width="4" stroke-dasharray="2 14" opacity=".8"><path d="M372 500H470M990 500h70M1300 340c60 0 60-90 110-90M1300 500h110M1300 660c60 0 60 90 110 90"/></g>
+<!-- paciente com pulseira -->
+<g stroke="#DFF3EC" stroke-width="7"><circle cx="230" cy="380" r="52"/><path d="M130 640v-70c0-55 45-95 100-95s100 40 100 95v70z"/></g>
+<rect x="306" y="556" width="48" height="34" rx="10" fill="#041512" stroke="#3EE39A" stroke-width="6"/>
+<g stroke="#3EE39A" stroke-width="5"><path d="M372 548c12 14 12 36 0 50"/><path d="M390 534c20 22 20 56 0 78" opacity=".55"/></g>
+<!-- comparação com o próprio padrão -->
+<rect x="470" y="270" width="520" height="460" rx="30" fill="#08231E" stroke="#3EE39A" stroke-opacity=".45" stroke-width="3"/>
+<path d="M510 520c50-60 90-60 140 0s90 60 140 0 90-60 160 0v70c-70-60-110-60-160 0s-90 60-140 0-90-60-140 0z" fill="#3EE39A" fill-opacity=".14"/>
+<path d="M510 555c50-60 90-60 140 0s90 60 140 0" stroke="#3EE39A" stroke-width="7"/>
+<path d="M790 555c40-42 60-110 92-172" stroke="#EF9F27" stroke-width="7"/><circle cx="882" cy="383" r="15" fill="#EF9F27"/><circle cx="882" cy="383" r="32" stroke="#EF9F27" stroke-opacity=".45" stroke-width="4"/>
+<path d="M510 670h440" stroke="#DFF3EC" stroke-opacity=".25" stroke-width="3"/><g fill="#DFF3EC" fill-opacity=".35"><circle cx="510" cy="670" r="6"/><circle cx="657" cy="670" r="6"/><circle cx="803" cy="670" r="6"/><circle cx="950" cy="670" r="6"/></g>
+<!-- fila por prioridade -->
+<g stroke-width="3"><g fill="#0E332C"><rect x="1060" y="280" width="240" height="120" rx="20" stroke="#EF9F27"/><rect x="1060" y="440" width="240" height="120" rx="20" stroke="#3EE39A" stroke-opacity=".6"/><rect x="1060" y="600" width="240" height="120" rx="20" stroke="#3EE39A" stroke-opacity=".35"/></g></g>
+<path d="M1110 312l30 54h-60z" stroke="#EF9F27" stroke-width="6"/><circle cx="1110" cy="500" r="24" stroke="#3EE39A" stroke-width="6"/><path d="M1090 660l14 14 28-30" stroke="#3EE39A" stroke-width="6" opacity=".7"/>
+<g stroke="#DFF3EC" stroke-width="8" stroke-opacity=".45"><path d="M1170 325h90M1170 355h56M1170 485h90M1170 515h56M1170 645h90M1170 675h56"/></g>
+<!-- quem recebe: equipe de saúde, família, farmácia -->
+<g fill="#08231E" stroke="#3EE39A" stroke-width="4"><circle cx="1470" cy="250" r="62"/><circle cx="1470" cy="500" r="62"/><circle cx="1470" cy="750" r="62"/></g>
+<g stroke="#DFF3EC" stroke-width="6"><path d="M1446 222v24a24 24 0 0 0 48 0v-24M1470 270v6a14 14 0 0 0 28 0v-8"/><circle cx="1498" cy="262" r="5"/>
+<path d="M1436 502l34-30 34 30M1446 496v34h48v-34"/><path d="M1470 724v52M1444 750h52"/></g>
+</svg>
