@@ -1,15 +1,17 @@
-<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Help Cure Paciente</title>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Help Cure Paciente — demonstração</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B3B36"><link rel="icon" href="static/icone.svg"><link rel="apple-touch-icon" href="static/capa.jpg"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Lexend:wght@300;400;500;600&display=swap">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <style>
 /* Layout: app de uma coluna (telefone), cartão-herói verde-cirúrgico com contorno LED, barra de navegação inferior fixa */
 :root{
   --bg:#F2F6F5; --surface:#FFFFFF; --surface-2:#E6EEEC; --line:#D3DFDB;
-  --ink:#0E1F1C; --ink-2:#4A5F5A; --ink-3:#7C8E89;
+  --ink:#0E1F1C; --ink-2:#4A5F5A; --ink-3:#546A65;
   --brand:#0B3B36; --brand-ink:#E9F3F0; --led:#17B877; --led-soft:#D5F5E6;
   --warn:#B86A00; --warn-soft:#FFF1DA; --bad:#C0352B; --bad-soft:#FDE5E2; --info:#2A62C9; --info-soft:#E3ECFC;
   --f-display:"Sora", "Segoe UI", system-ui, sans-serif;
@@ -18,13 +20,13 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#081513; --surface:#0F211E; --surface-2:#163430; --line:#21433E;
-  --ink:#E8F1EE; --ink-2:#A9BDB8; --ink-3:#7A918C;
+  --ink:#E8F1EE; --ink-2:#A9BDB8; --ink-3:#8FA7A1;
   --brand:#0E4A43; --brand-ink:#E9F3F0; --led:#3EE39A; --led-soft:#103A2C;
   --warn:#F2B04B; --warn-soft:#3A2A10; --bad:#FF7B6E; --bad-soft:#3D1814; --info:#86AEFF; --info-soft:#15264A;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#081513; --surface:#0F211E; --surface-2:#163430; --line:#21433E;
-  --ink:#E8F1EE; --ink-2:#A9BDB8; --ink-3:#7A918C;
+  --ink:#E8F1EE; --ink-2:#A9BDB8; --ink-3:#8FA7A1;
   --brand:#0E4A43; --brand-ink:#E9F3F0; --led:#3EE39A; --led-soft:#103A2C;
   --warn:#F2B04B; --warn-soft:#3A2A10; --bad:#FF7B6E; --bad-soft:#3D1814; --info:#86AEFF; --info-soft:#15264A;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}
@@ -192,16 +194,42 @@ nav.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:re
 .sec-title{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px}
 .sec-title h2{font-size:18px}
 hr.s{border:0;border-top:1px solid var(--line);margin:4px 0}
-</style>
 
-<div id="root"></div>
+/* aviso permanente do modo demonstração (fica acima da capa e abaixo das folhas de diálogo) */
+.demo-bar{position:fixed;left:0;right:0;top:0;z-index:35;background:#FFD48A;color:#2B1A00;border-bottom:3px solid #B86A00;font-size:14px;line-height:1.4;text-align:center;padding:calc(8px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
+.demo-bar[hidden]{display:none}
+.demo-bar b{letter-spacing:.06em}
+body{padding-top:var(--demo-h,0px)}
+.capa{top:var(--demo-h,0px)}
+input.i[readonly],textarea.i[readonly]{background:var(--surface-2);color:var(--ink-2)}
+</style>
+<!-- Sem medição nesta página: tracker.metricool.com não é carregado no app do paciente. Esta marca impede o Worker de inseri-lo. --></head>
+<body>
+
+<div id="demoBar" class="demo-bar" role="note" hidden></div>
+<div id="root"><div class="wrap"><div class="empty" role="status">Verificando ambiente…</div></div></div>
+<noscript><p style="padding:24px">Esta demonstração precisa de JavaScript.</p></noscript>
 <div id="toast" class="toast" hidden></div>
 
 <script>
 /* =========================================================================
    Help Cure — App do Paciente (piloto)
-   Modo "servidor": usa a API do Help Cure (mesmo endereço).
-   Modo "demonstracao": tudo roda no aparelho, com leitura de exemplo.
+   Os dois fluxos são separados:
+   - "servidor": usa a API do Help Cure (mesmo endereço). Só é ativado quando
+     GET /api/info responde 200, em JSON, com "vagas_total" numérico maior que zero.
+   - "demonstracao": tudo roda no navegador, com dados simulados. Nenhuma chamada
+     sai para a API e a sessão usa chaves próprias (hc_demo, hc_demo_token).
+     Qualquer outra resposta, erro ou demora no /api/info cai aqui.
+
+   PRÉ-REQUISITO OBRIGATÓRIO ANTES DE CONECTAR PACIENTES REAIS
+   O modo "servidor" ainda guarda o token em localStorage (hc_token), legível por
+   qualquer script da página. Antes de receber dados reais, migrar para sessão em
+   cookie "HttpOnly; Secure; SameSite=Lax" emitido pelo servidor:
+     1. POST /api/app/cadastro responde com Set-Cookie e deixa de devolver o token;
+     2. a API lê o cookie, e não o cabeçalho Authorization;
+     3. criar POST /api/app/sair, que invalida a sessão no servidor e expira o cookie;
+     4. validar Origin nas rotas que alteram dados (proteção contra CSRF);
+     5. remover daqui API.token, o cabeçalho Bearer e a chave hc_token.
    ========================================================================= */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -226,25 +254,48 @@ const ICON = {
 /* ------------------------------------------------------------------ API */
 const MODE = { v: window.HC_MODE || null };
 const API = {
-  token: store.get("token"),
+  token: null, // definido em boot(), depois de detectMode()
+  key(){ return MODE.v === "demonstracao" ? "demo_token" : "token"; },
   async call(method, path, body, isForm){
     if (MODE.v === "demonstracao") return Demo.call(method, path, body);
     const h = {}; if (this.token) h.Authorization = "Bearer " + this.token;
     if (body && !isForm) h["Content-Type"] = "application/json";
-    const r = await fetch(path, {method, headers:h, body: body ? (isForm ? body : JSON.stringify(body)) : undefined});
+    const falha = "Não foi possível completar. Verifique a conexão.";
+    let r; try{ r = await fetch(path, {method, headers:h, body: body ? (isForm ? body : JSON.stringify(body)) : undefined}); }catch(e){ throw new Error(falha); }
     let data = null; try{ data = await r.json(); }catch(e){}
-    if (!r.ok) throw new Error((data && data.detail) || "Não foi possível completar. Verifique a conexão.");
+    // Só mostra mensagens de validação (4xx) em texto; erros internos nunca chegam à tela.
+    if (!r.ok) throw new Error(r.status < 500 && data && typeof data.detail === "string" ? data.detail : falha);
     return data;
   }
 };
 async function detectMode(){
   if (MODE.v) return;
+  MODE.v = "demonstracao";
+  const ctl = new AbortController(); const t = setTimeout(()=>ctl.abort(), 2500);
   try{
-    const ctl = new AbortController(); setTimeout(()=>ctl.abort(), 2500);
-    const r = await fetch("/api/info", {signal: ctl.signal});
-    const j = await r.json(); MODE.v = j && j.vagas_total ? "servidor" : "demonstracao";
-  }catch(e){ MODE.v = "demonstracao"; }
+    const r = await fetch("/api/info", {signal: ctl.signal, headers:{Accept:"application/json"}, cache:"no-store"});
+    if (r.ok && /json/.test(r.headers.get("content-type")||"")){
+      const j = await r.json();
+      if (j && typeof j.vagas_total === "number" && j.vagas_total > 0) MODE.v = "servidor";
+    }
+  }catch(e){ /* sem servidor: segue em demonstração */ }
+  finally{ clearTimeout(t); }
 }
+const DEMO_TXT = {
+  pt:["DEMONSTRAÇÃO","Dados simulados, guardados só neste navegador. Não digite dados pessoais ou clínicos reais."],
+  es:["DEMOSTRACIÓN","Datos simulados, guardados solo en este navegador. No escriba datos personales o clínicos reales."],
+  en:["DEMO","Simulated data, stored only in this browser. Do not enter real personal or clinical data."]
+};
+function demoBar(){
+  const el = $("#demoBar"); if (MODE.v !== "demonstracao") return;
+  let l = "pt"; try{ l = localStorage.getItem("hc_lang") || "pt"; }catch(e){}
+  if (!DEMO_TXT[l]) l = "pt";
+  el.lang = l; el.innerHTML = `<b>${DEMO_TXT[l][0]}</b> · ${DEMO_TXT[l][1]}`; el.hidden = false;
+  const m = () => document.documentElement.style.setProperty("--demo-h", el.offsetHeight + "px");
+  m(); window.addEventListener("resize", m); document.fonts && document.fonts.ready.then(m);
+}
+const DEMO_P = {nome:"Maria Exemplo", telefone:"(00) 00000-0000", nascimento:"1950-01-01", cidade:"Cidade Exemplo"};
+const DEMO_QR = "HELP CURE - DEMONSTRACAO - sem dados reais";
 
 /* ------------------------------------------------------------------ Modo demonstração */
 const Demo = (() => {
@@ -287,12 +338,12 @@ const Demo = (() => {
     await new Promise(r=>setTimeout(r, 180));
     if (path==="/api/info") return {vagas_total:20, vagas_usadas: S?1:0, whatsapp:false, leitura_ia:false, convite_obrigatorio:false};
     if (path==="/api/app/cadastro"){
-      if (!body.consentimento) throw new Error("É preciso aceitar o termo de uso dos dados de saúde para participar.");
+      if (!body.consentimento) throw new Error("Marque que você entendeu que esta é uma demonstração.");
       if (!body.nome?.trim()) throw new Error("Informe seu nome.");
       S = {seq:0, p:{id:1, nome:body.nome.trim(), telefone:body.telefone, nascimento:body.nascimento, cidade:body.cidade||"", canal_app:1,
-            canal_whatsapp: body.canal_whatsapp?1:0, alergias:"", condicoes:"", contato_emergencia:"", url_emergencia:"https://helpcure.app/emergencia/exemplo",
+            canal_whatsapp: body.canal_whatsapp?1:0, alergias:"Nenhuma (exemplo)", condicoes:"Hipertensão (exemplo)", contato_emergencia:"Contato Exemplo · (00) 00000-0000", url_emergencia:DEMO_QR,
             whatsapp_ligado:false, leitura_ia:false}, meds:[], doses:[], docs:[], diags:[], msgs:[]};
-      msg(`Olá, ${S.p.nome.split(" ")[0]}! Bem-vindo(a) ao Help Cure. 💚\nEnvie a foto da sua receita ou do diagnóstico e eu organizo seus remédios e horários.`);
+      msg(`Olá, ${S.p.nome.split(" ")[0]}! Bem-vindo(a) ao Help Cure. 💚\nEsta é uma demonstração: a leitura usa uma receita de exemplo e nada sai deste navegador.`);
       save(); return {token:"demo", novo:true, paciente:S.p};
     }
     if (!S) throw new Error("Sessão expirada. Faça o cadastro novamente.");
@@ -303,7 +354,7 @@ const Demo = (() => {
     else if (path==="/api/app/documento"){
       await new Promise(r=>setTimeout(r, 2200));
       const d = {id:++S.seq, tipo:"receita", status:"aguardando_confirmacao", leitura:LEITURA(), modo_leitura:"demonstracao", criado_em:nowIso()};
-      S.docs.push(d); msg("📷 Enviou foto (receita)", [], "paciente", "entrada");
+      S.docs.push(d); msg("📄 Usou a receita de exemplo", [], "paciente", "entrada");
       out = {documento_id:d.id, leitura:d.leitura, modo:"demonstracao"};
     }
     else if (/\/api\/app\/documento\/\d+\/confirmar/.test(path)){
@@ -333,7 +384,7 @@ const Demo = (() => {
     }
     else if (path==="/api/app/mensagens"){
       msg(body.texto, [], "paciente", "entrada");
-      setTimeout(()=>{ msg("Central Help Cure: recebemos sua mensagem e respondemos em breve. (demonstração)", [], "central"); save(); }, 1500);
+      setTimeout(()=>{ msg("Simulação: nenhuma mensagem foi enviada. No piloto, a resposta da equipe apareceria aqui.", [], "central"); save(); }, 1500);
       out = {ok:true};
     }
     else if (path==="/api/app/botao"){
@@ -357,7 +408,7 @@ const Demo = (() => {
     msg({tomei:"✅ Tomei", adiar:"⏰ Adiar", nao:"❌ Não vou tomar"}[acao], [], "paciente", "entrada");
     if (acao==="tomei"){ d.status="tomada"; return `Registrado: ${m.nome} tomado. Obrigado! ✅`; }
     if (acao==="adiar"){ d.status="agendada"; d.previsto_em = new Date(Date.now()+15*6e4).toISOString(); return "Combinado, lembro de novo em 15 minutos. ⏰"; }
-    d.status="nao_tomada"; return "Registrado. Se tiver dúvida sobre a próxima dose, fale com seu médico ou farmacêutico. A Central Help Cure foi avisada.";
+    d.status="nao_tomada"; return "Registrado. Se tiver dúvida sobre a próxima dose, fale com seu médico ou farmacêutico. (Simulação: ninguém foi avisado.)";
   }
   return {call};
 })();
@@ -368,7 +419,7 @@ function setTab(t){ St.tab = t; if (t==="conversa"){ St.unread=0; } render(); wi
 
 function nav(){
   const b = (id, label, ico, extra="") => `<button class="navbtn ${extra}" data-tab="${id}" ${St.tab===id?'aria-current="page"':''}>${extra==="plus"?`<span class="bubble">${ico}</span>`:ico}<span>${label}</span>${id==="conversa"&&St.unread?`<span class="badge">${St.unread}</span>`:""}</button>`;
-  return `<nav class="tabs"><div class="in">${b("hoje","Hoje",ICON.home)}${b("remedios","Remédios",ICON.pill)}${b("enviar","Enviar foto",ICON.cam,"plus")}${b("conversa","Conversa",ICON.chat)}${b("perfil","Perfil",ICON.user)}</div></nav>`;
+  return `<nav class="tabs"><div class="in">${b("hoje","Hoje",ICON.home)}${b("remedios","Remédios",ICON.pill)}${b("enviar","Enviar",ICON.cam,"plus")}${b("conversa","Conversa",ICON.chat)}${b("perfil","Perfil",ICON.user)}</div></nav>`;
 }
 function topbar(){
   const demo = MODE.v==="demonstracao" ? `<span class="demo-flag">Demonstração</span>` : "";
@@ -378,10 +429,10 @@ function topbar(){
 /* ------------------------------------------------------------------ Capa (marketing) */
 function viewCapa(){
   return `<div class="capa">
-    <img src="static/capa.jpg" alt="Mão humana e mão digital tocando um anel inteligente Help Cure" fetchpriority="high">
+    <img src="static/capa.jpg" width="1080" height="2340" alt="Mão humana e mão digital tocando um anel inteligente Help Cure" fetchpriority="high">
     <div class="capa-top"><h1>Help Cure</h1><p>Cuidado que conecta você ao seu tratamento.</p></div>
     <div class="capa-bottom"><button class="capa-btn" id="capaGo">Continuar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    <span class="capa-note">Piloto 2026 · Brasil e Paraguai</span></div>
+    <span class="capa-note">${MODE.v==="demonstracao"?"Demonstração com dados simulados":"Plataforma em fase de piloto"}</span></div>
   </div>`;
 }
 
@@ -398,27 +449,28 @@ function viewOnboarding(){
       <div class="step"><i>2</i><div><b>Confira a leitura</b><div class="muted small">você confirma os remédios e os horários</div></div></div>
       <div class="step"><i>3</i><div><b>Receba os lembretes</b><div class="muted small">depois de comprar, avisamos em cada dose</div></div></div>
     </div>
-    <button class="btn btn-primary btn-block" id="goReg">Participar do piloto</button>
-    <p class="muted small" style="text-align:center;margin:0">Piloto com 20 participantes. O Help Cure não substitui seu médico.</p>
+    <button class="btn btn-primary btn-block" id="goReg">${MODE.v==="demonstracao"?"Testar a demonstração":"Participar do piloto"}</button>
+    <p class="muted small" style="text-align:center;margin:0">Piloto previsto com 20 participantes. O Help Cure não substitui seu médico.</p>
   </div>`;
 }
 function viewCadastro(err=""){
-  const needInvite = MODE.v==="servidor";
+  const needInvite = MODE.v==="servidor", demo = MODE.v==="demonstracao";
+  const v = k => demo ? `readonly value="${esc(DEMO_P[k])}"` : "";
   return `<div class="wrap onb">
     <div class="brandmark">${ICON.logo}<span>Help Cure</span></div>
-    <div><h1 style="font-size:26px">Crie seu cadastro</h1><p class="muted" style="margin:6px 0 0">Leva um minuto. Usamos seu número para enviar os lembretes.</p></div>
+    <div><h1 style="font-size:26px">${demo?"Cadastro de exemplo":"Crie seu cadastro"}</h1><p class="muted" style="margin:6px 0 0">${demo?"Já preenchido com uma pessoa fictícia. Nada é enviado.":"Leva um minuto. Usamos seu número para enviar os lembretes."}</p></div>
     <form id="fReg" class="stack" novalidate>
-      <label class="f">Nome completo<input class="i" id="rNome" autocomplete="name" required placeholder="Ex.: Maria da Silva"></label>
-      <label class="f">WhatsApp com DDD<input class="i" id="rTel" inputmode="tel" autocomplete="tel" required placeholder="Ex.: (21) 99999-0000"></label>
+      <label class="f">Nome completo<input class="i" id="rNome" ${v("nome")} autocomplete="${demo?"off":"name"}" required placeholder="Ex.: Maria da Silva"></label>
+      <label class="f">WhatsApp com DDD<input class="i" id="rTel" ${v("telefone")} inputmode="tel" autocomplete="${demo?"off":"tel"}" required placeholder="Ex.: (21) 99999-0000"></label>
       <div class="grid2">
-        <label class="f">Nascimento<input class="i" id="rNasc" type="date"></label>
-        <label class="f">Cidade<input class="i" id="rCid" autocomplete="address-level2" placeholder="Cidade"></label>
+        <label class="f">Nascimento<input class="i" id="rNasc" ${v("nascimento")} type="date"></label>
+        <label class="f">Cidade<input class="i" id="rCid" ${v("cidade")} autocomplete="${demo?"off":"address-level2"}" placeholder="Cidade"></label>
       </div>
       ${needInvite?`<label class="f">Código de convite do piloto<input class="i" id="rConv" autocapitalize="characters" placeholder="Fornecido pela equipe Help Cure"></label>`:""}
-      <div class="card toggle"><div><b>Lembretes também no WhatsApp</b><div class="muted small">Recomendado: chegam mesmo com o app fechado</div></div><input type="checkbox" class="switch" id="rWa" checked aria-label="Lembretes no WhatsApp"></div>
-      <label class="consent"><input type="checkbox" id="rCons"><span>Autorizo o Help Cure a guardar minhas receitas, diagnósticos e horários de medicamentos somente para este acompanhamento, conforme a LGPD. Posso sair quando quiser.</span></label>
+      <div class="card toggle"><div><b>Lembretes também no WhatsApp</b><div class="muted small">${demo?"Simulação: nenhuma mensagem é enviada":"Recomendado: chegam mesmo com o app fechado"}</div></div><input type="checkbox" class="switch" id="rWa" checked aria-label="Lembretes no WhatsApp"></div>
+      <div class="consent"><input type="checkbox" id="rCons"><label for="rCons">${demo?`Entendi que é uma demonstração com dados simulados e não vou digitar dados pessoais ou clínicos reais. <a href="../privacidade.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Política de Privacidade</a>.`:`Autorizo o Help Cure a guardar minhas receitas, diagnósticos e horários de medicamentos somente para este acompanhamento, conforme a LGPD e a <a href="../privacidade.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Política de Privacidade</a>. Posso sair quando quiser.`}</label></div>
       ${err?`<div class="err">${esc(err)}</div>`:""}
-      <button class="btn btn-primary btn-block" type="submit" id="rBtn">Criar cadastro</button>
+      <button class="btn btn-primary btn-block" type="submit" id="rBtn">${demo?"Entrar na demonstração":"Criar cadastro"}</button>
     </form>
   </div>`;
 }
@@ -452,9 +504,9 @@ function viewHoje(){
     </div>`;
   } else {
     hero = `<div class="hero">${ring(P.adesao_7d)}<div class="eyebrow">Hoje</div>
-      <div class="hero-med" style="font-family:var(--f-display);font-size:22px;max-width:75%">${P.medicamentos.length?"Nenhuma dose pendente agora":"Comece enviando a foto da sua receita"}</div>
+      <div class="hero-med" style="font-family:var(--f-display);font-size:22px;max-width:75%">${P.medicamentos.length?"Nenhuma dose pendente agora":MODE.v==="demonstracao"?"Comece com a receita de exemplo":"Comece enviando a foto da sua receita"}</div>
       <div class="hero-sub">${P.medicamentos.length?"Avisamos no próximo horário.":"Leva menos de um minuto."}</div>
-      ${P.medicamentos.length?"":`<div class="hero-actions"><button class="btn btn-led" data-go="enviar">${ICON.cam.replace('<svg','<svg width="20" height="20"')} Enviar foto</button></div>`}</div>`;
+      ${P.medicamentos.length?"":`<div class="hero-actions"><button class="btn btn-led" data-go="enviar">${ICON.cam.replace('<svg','<svg width="20" height="20"')} ${MODE.v==="demonstracao"?"Usar receita de exemplo":"Enviar foto"}</button></div>`}</div>`;
   }
   const acoes = [];
   P.documentos_pendentes.forEach(d=> acoes.push(`<div class="action info"><div class="action-ico">${ICON.doc}</div><div class="action-txt"><b>Confira a leitura da receita</b><span class="muted small">Confirme os remédios antes de ativar.</span></div><button class="btn btn-sm btn-primary" data-review="${d.id}">Conferir</button></div>`));
@@ -465,7 +517,7 @@ function viewHoje(){
       return `<div class="tl-item"><div class="tl-time tnum">${esc(d.hora)}</div><div class="tl-rail"><span class="tl-node ${d.status}"></span></div>
         <div class="tl-body"><div class="row" style="justify-content:space-between"><span class="tl-name">${esc(d.nome)} <span class="muted" style="font-weight:400">${esc(d.concentracao||"")}</span></span><span class="chip ${cls}">${lab}</span></div>
         <div class="tl-meta">${esc(d.dose||"")}</div>${btns}</div></div>`;}).join("")}</div></div>`
-    : `<div class="card empty">${ICON.pill.replace('<svg','<svg style="width:40px;height:40px"')}<p style="margin:8px 0 0">${P.medicamentos.length?"Os horários aparecem aqui depois que você confirmar a compra.":"Nenhum remédio ainda. Toque em “Enviar foto”."}</p></div>`;
+    : `<div class="card empty">${ICON.pill.replace('<svg','<svg style="width:40px;height:40px"')}<p style="margin:8px 0 0">${P.medicamentos.length?"Os horários aparecem aqui depois que você confirmar a compra.":"Nenhum remédio ainda. Toque em “Enviar”."}</p></div>`;
   const demoBox = MODE.v==="demonstracao" && P.medicamentos.length ? `<button class="btn btn-line btn-block" id="simRem">Simular um lembrete agora</button>` : "";
   return `<div class="wrap">${topbar()}
     <div class="stack">
@@ -501,7 +553,7 @@ function viewRemedios(){
   const diag = P.diagnosticos.length ? `<div class="sec-title"><h2>Diagnósticos registrados</h2></div>${P.diagnosticos.map(d=>`<div class="card row" style="align-items:flex-start;flex-wrap:nowrap"><span style="color:var(--led);width:28px;flex:0 0 28px">${ICON.steth}</span><div style="min-width:0"><b>${esc(d.descricao)}</b>${d.cid?` <span class="chip">CID ${esc(d.cid)}</span>`:""}<div class="small muted">${esc([d.medico,d.estabelecimento].filter(Boolean).join(" · "))}</div></div></div>`).join("")}` : "";
   return `<div class="wrap">${topbar()}<div class="stack">
     <h1 style="font-size:26px">Meus remédios</h1>
-    ${ms.length ? ms.map(card).join("") : `<div class="card empty">${ICON.pill.replace('<svg','<svg style="width:40px;height:40px"')}<p>Nenhum remédio registrado.</p><button class="btn btn-primary" data-go="enviar">Enviar foto da receita</button></div>`}
+    ${ms.length ? ms.map(card).join("") : `<div class="card empty">${ICON.pill.replace('<svg','<svg style="width:40px;height:40px"')}<p>Nenhum remédio registrado.</p><button class="btn btn-primary" data-go="enviar">${MODE.v==="demonstracao"?"Usar receita de exemplo":"Enviar foto da receita"}</button></div>`}
     ${diag}
     <p class="small muted">Nunca altere doses por conta própria. Em caso de dúvida, fale com seu médico ou farmacêutico.</p>
   </div></div>`;
@@ -518,14 +570,14 @@ function viewEnviar(){
       <button type="button" data-tipo="receita" aria-pressed="${U.tipo==="receita"}">${ICON.pill.replace('<svg','<svg style="width:28px;height:28px;color:var(--led)"')}<b>Receita</b><span class="muted small">Remédios, doses e horários</span></button>
       <button type="button" data-tipo="diagnostico" aria-pressed="${U.tipo==="diagnostico"}">${ICON.steth.replace('<svg','<svg style="width:28px;height:28px;color:var(--led)"')}<b>Diagnóstico</b><span class="muted small">Laudo ou resumo do atendimento</span></button>
     </div>
-    <label class="shot" for="fFoto" style="cursor:pointer">
+    ${MODE.v==="demonstracao" ? `<div class="shot"><div class="empty">${ICON.doc.replace('<svg','<svg style="width:48px;height:48px;color:var(--led)"')}<p style="margin:8px 0 0"><b>Receita de exemplo</b><br><span class="small">Documento fictício. A câmera e a galeria ficam desligadas na demonstração.</span></p></div>${reading?'<span class="scan"></span>':""}</div>` : `<label class="shot" for="fFoto" style="cursor:pointer">
       ${U.preview ? `<img src="${U.preview}" alt="Foto do documento">` : `<div class="empty">${ICON.cam.replace('<svg','<svg style="width:48px;height:48px;color:var(--led)"')}<p style="margin:8px 0 0"><b>Tocar para tirar a foto</b><br><span class="small">ou escolher da galeria</span></p></div>`}
       ${reading?'<span class="scan"></span>':""}
     </label>
-    <input id="fFoto" type="file" accept="image/*" capture="environment" hidden>
-    ${reading ? `<div class="card row"><b>Lendo o documento…</b><span class="muted small">Isso leva alguns segundos.</span></div>` : `
-    <div class="card small muted"><b style="color:var(--ink)">Dicas para uma boa leitura</b><br>Papel reto sobre a mesa · boa luz, sem sombra · documento inteiro na foto</div>
-    <button class="btn btn-primary btn-block" id="send" ${U.file?"":"disabled"}>Enviar para o Help Cure</button>`}
+    <input id="fFoto" type="file" accept="image/*" capture="environment" hidden>`}
+    ${reading ? `<div class="card row"><b>${MODE.v==="demonstracao"?"Simulando a leitura…":"Lendo o documento…"}</b><span class="muted small">Isso leva alguns segundos.</span></div>` : `
+    ${MODE.v==="demonstracao"?"":`<div class="card small muted"><b style="color:var(--ink)">Dicas para uma boa leitura</b><br>Papel reto sobre a mesa · boa luz, sem sombra · documento inteiro na foto</div>`}
+    <button class="btn btn-primary btn-block" id="send" ${U.file||MODE.v==="demonstracao"?"":"disabled"}>${MODE.v==="demonstracao"?"Simular a leitura":"Enviar para o Help Cure"}</button>`}
   </div></div>`;
 }
 function viewReview(){
@@ -533,7 +585,7 @@ function viewReview(){
   const meds = L.medicamentos||[]; const diags = L.diagnosticos||[];
   return `<div class="wrap">${topbar()}<div class="stack">
     <div><div class="eyebrow">Passo 2 de 3</div><h1 style="font-size:26px">Confira a leitura</h1><p class="muted" style="margin:6px 0 0">Compare com o papel. Corrija o que estiver diferente.</p></div>
-    ${U.modo==="demonstracao"?`<div class="action info"><div class="action-ico">${ICON.doc}</div><div class="action-txt"><b>Leitura de exemplo</b><span class="muted small">No modo demonstração a foto não é lida de verdade.</span></div></div>`:""}
+    ${U.modo==="demonstracao"?`<div class="action info"><div class="action-ico">${ICON.doc}</div><div class="action-txt"><b>Leitura de exemplo</b><span class="muted small">Dados fictícios. Nenhum documento foi lido.</span></div></div>`:""}
     ${!L.legivel?`<div class="err">Não consegui ler bem a foto. Tente outra com mais luz e o papel reto.</div>`:""}
     ${diags.length?`<div class="sec-title"><h2>Diagnóstico</h2></div>${diags.map((d,i)=>`<div class="read-med"><label class="f">Descrição<input class="i" data-dg="${i}" data-k="descricao" value="${esc(d.descricao)}"></label><label class="f">CID<input class="i" data-dg="${i}" data-k="cid" value="${esc(d.cid||"")}"></label></div>`).join("")}`:""}
     <div class="sec-title"><h2>Remédios (${meds.length})</h2></div>
@@ -554,34 +606,35 @@ function viewReview(){
 
 /* ------------------------------------------------------------------ Conversa */
 function viewConversa(){
-  return `<div class="wrap">${topbar()}<h1 style="font-size:26px;margin-bottom:4px">Conversa</h1><p class="muted small" style="margin:0 0 12px">Lembretes do Help Cure e mensagens da Central de Monitoramento.</p>
+  return `<div class="wrap">${topbar()}<h1 style="font-size:26px;margin-bottom:4px">Conversa</h1><p class="muted small" style="margin:0 0 12px">${MODE.v==="demonstracao"?"Conversa simulada: nenhuma equipe recebe estas mensagens.":"Lembretes do Help Cure e mensagens da Central de Monitoramento."}</p>
     <div class="chat" id="chat">${St.msgs.map(m=>{
       const cls = m.direcao==="entrada"?"in":("out"+(m.autor==="central"?" central":""));
       const who = m.autor==="central"?"Central Help Cure · ":"";
       const t = new Date(m.criado_em).toLocaleString("pt-BR",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"});
       const btns = (m.botoes||[]).length ? `<div class="mbtns">${m.botoes.map(b=>`<button class="btn btn-ghost" data-mbtn="${esc(b[0])}">${esc(b[1])}</button>`).join("")}</div>`:"";
       return `<div class="msg ${cls}">${esc(m.texto)}${btns}<small>${who}${t}</small></div>`;}).join("") || `<div class="empty">Nenhuma mensagem ainda.</div>`}</div>
-    <form class="composer" id="fMsg"><div class="in"><input class="i" id="mTxt" placeholder="Escreva para a Central…" autocomplete="off"><button class="btn btn-primary" aria-label="Enviar mensagem">Enviar</button></div></form></div>`;
+    <form class="composer" id="fMsg"><div class="in"><input class="i" id="mTxt" placeholder="${MODE.v==="demonstracao"?"Mensagem fictícia (nada é enviado)":"Escreva para a Central…"}" autocomplete="off"><button class="btn btn-primary" aria-label="Enviar mensagem">Enviar</button></div></form></div>`;
 }
 
 /* ------------------------------------------------------------------ Perfil + emergência */
 function viewPerfil(){
   const P = St.painel?.paciente; if (!P) return `<div class="wrap">${topbar()}</div>`;
+  const demo = MODE.v==="demonstracao", ro = demo ? "readonly" : "";
   return `<div class="wrap">${topbar()}<div class="stack">
     <h1 style="font-size:26px">Perfil</h1>
-    <div class="sos"><div><div class="eyebrow" style="color:rgba(255,255,255,.8)">Emergência</div><b style="font-family:var(--f-display);font-size:20px;display:block;margin-top:4px">Resumo para a equipe médica</b><span class="small" style="opacity:.9">Mostre este código em atendimento de emergência: alergias, remédios em uso e últimos diagnósticos.</span></div><div class="qr" id="qr" aria-label="Código QR do resumo de emergência"></div></div>
+    <div class="sos"><div><div class="eyebrow" style="color:rgba(255,255,255,.8)">Emergência</div><b style="font-family:var(--f-display);font-size:20px;display:block;margin-top:4px">Resumo para a equipe médica</b><span class="small" style="opacity:.9">${demo?"Código de exemplo, sem dados. Não use em atendimento.":"Mostre este código em atendimento de emergência: alergias, remédios em uso e últimos diagnósticos."}</span></div><div class="qr" id="qr" aria-label="Código QR do resumo de emergência"></div></div>
     <form id="fPerf" class="card stack">
-      <label class="f">Nome<input class="i" id="pNome" value="${esc(P.nome)}"></label>
+      <label class="f">Nome<input class="i" ${ro} id="pNome" value="${esc(P.nome)}"></label>
       <label class="f">Telefone<input class="i" value="${esc(P.telefone)}" disabled></label>
-      <label class="f">Alergias a medicamentos<textarea class="i" id="pAler" placeholder="Ex.: dipirona, penicilina. Escreva “nenhuma” se não tiver.">${esc(P.alergias)}</textarea></label>
-      <label class="f">Doenças / condições<textarea class="i" id="pCond" placeholder="Ex.: hipertensão, diabetes">${esc(P.condicoes)}</textarea></label>
-      <label class="f">Contato de emergência<input class="i" id="pCont" value="${esc(P.contato_emergencia)}" placeholder="Nome e telefone"></label>
-      <div class="toggle"><div><b>Lembretes no WhatsApp</b><div class="muted small">${P.whatsapp_ligado?"Número oficial Help Cure ativo":"Ativo assim que o número oficial for aprovado"}</div></div><input type="checkbox" class="switch" id="pWa" ${P.canal_whatsapp?"checked":""} aria-label="Lembretes no WhatsApp"></div>
+      <label class="f">Alergias a medicamentos<textarea class="i" ${ro} id="pAler" placeholder="Ex.: dipirona, penicilina. Escreva “nenhuma” se não tiver.">${esc(P.alergias)}</textarea></label>
+      <label class="f">Doenças / condições<textarea class="i" ${ro} id="pCond" placeholder="Ex.: hipertensão, diabetes">${esc(P.condicoes)}</textarea></label>
+      <label class="f">Contato de emergência<input class="i" ${ro} id="pCont" value="${esc(P.contato_emergencia)}" placeholder="Nome e telefone"></label>
+      <div class="toggle"><div><b>Lembretes no WhatsApp</b><div class="muted small">${demo?"Simulação: nenhuma mensagem é enviada":P.whatsapp_ligado?"Número oficial Help Cure ativo":"Ativo assim que o número oficial for aprovado"}</div></div><input type="checkbox" class="switch" id="pWa" ${P.canal_whatsapp?"checked":""} aria-label="Lembretes no WhatsApp"></div>
       <div class="toggle"><div><b>Notificações neste aparelho</b><div class="muted small">Funcionam com o app aberto ou em segundo plano</div></div><button type="button" class="btn btn-sm btn-ghost" id="pNotif">${("Notification" in window && Notification.permission==="granted")?"Ativas":"Ativar"}</button></div>
       <button class="btn btn-primary" type="submit">Salvar</button>
     </form>
     <button class="btn btn-line btn-block" id="logout">${MODE.v==="demonstracao"?"Recomeçar demonstração":"Sair deste aparelho"}</button>
-    <p class="small muted">Help Cure · piloto. Suas informações são usadas apenas para o seu acompanhamento.</p>
+    <p class="small muted">${demo?"Demonstração: dados fictícios, guardados só neste navegador.":"Help Cure · piloto. Suas informações são usadas apenas para o seu acompanhamento."}</p>
   </div></div>`;
 }
 
@@ -594,7 +647,8 @@ function render(){
   root.innerHTML = v + nav();
   bindMain();
   if (St.tab==="conversa"){ const c=$("#chat"); if (c) window.scrollTo(0, document.body.scrollHeight); }
-  if (St.tab==="perfil" && window.QRCode && St.painel){ try{ new QRCode($("#qr"), {text:St.painel.paciente.url_emergencia, width:112, height:112, colorDark:"#0E1F1C", colorLight:"#ffffff"}); }catch(e){} }
+  if (St.tab==="perfil" && !window.QRCode && $("#qr")) $("#qr").innerHTML = '<span class="small" style="color:#0E1F1C">Código indisponível agora</span>';
+  if (St.tab==="perfil" && window.QRCode && St.painel){ try{ new QRCode($("#qr"), {text:MODE.v==="demonstracao"?DEMO_QR:St.painel.paciente.url_emergencia, width:112, height:112, colorDark:"#0E1F1C", colorLight:"#ffffff"}); }catch(e){} }
 }
 
 function bindOnb(){
@@ -606,8 +660,8 @@ function bindOnb(){
       const r = await API.call("POST","/api/app/cadastro",{nome:$("#rNome").value, telefone:$("#rTel").value, nascimento:$("#rNasc").value,
         cidade:$("#rCid").value, convite: $("#rConv")?.value||"", canal_whatsapp:$("#rWa").checked, consentimento:$("#rCons").checked,
         fuso: Intl.DateTimeFormat().resolvedOptions().timeZone});
-      API.token = r.token; store.set("token", r.token); St.reg=false; St.regErr="";
-      await refresh(); St.tab="hoje"; render(); toast(r.novo?"Cadastro criado. Bem-vindo(a)!":"Bem-vindo(a) de volta!");
+      API.token = r.token; store.set(API.key(), r.token); St.reg=false; St.regErr="";
+      await refresh(); St.tab="hoje"; render(); toast(r.novo?"Tudo pronto. Bem-vindo(a)!":"Bem-vindo(a) de volta!");
     }catch(err){ St.regErr = err.message; const vals = ["rNome","rTel","rNasc","rCid","rConv"].map(i=>$("#"+i)?.value); render(); ["rNome","rTel","rNasc","rCid","rConv"].forEach((i,k)=>{ if($("#"+i)) $("#"+i).value=vals[k]||""; }); }
   };
 }
@@ -632,7 +686,7 @@ function bindMain(){
     St.upload.file = f; const rd = new FileReader(); rd.onload = () => { St.upload.preview = rd.result; render(); }; rd.readAsDataURL(f); };
   $("#send") && ($("#send").onclick = sendDoc);
   // conferência
-  if (St.upload && St.upload.phase==="review") bindReview();
+  if (St.tab==="enviar" && St.upload && St.upload.phase==="review") bindReview();
   // conversa
   document.querySelectorAll("[data-mbtn]").forEach(b=>b.onclick=async()=>{ b.disabled=true;
     try{ const r = await API.call("POST","/api/app/botao",{id:b.dataset.mbtn}); toast(r.mensagem); await pollMsgs(true); await refresh(); render(); }catch(e){ toast(e.message); } });
@@ -644,14 +698,14 @@ function bindMain(){
     await refresh(); render(); toast("Perfil salvo."); });
   $("#pNotif") && ($("#pNotif").onclick = async()=>{ try{ const p = await Notification.requestPermission(); toast(p==="granted"?"Notificações ativadas.":"Notificações não permitidas neste aparelho."); render(); }catch(e){ toast("Este aparelho não permite notificações aqui. Use o WhatsApp para os lembretes."); } });
   $("#logout") && ($("#logout").onclick = ()=>confirmSheet(MODE.v==="demonstracao"?"Recomeçar a demonstração?":"Sair deste aparelho?", MODE.v==="demonstracao"?"Os dados de exemplo serão apagados.":"Seus dados continuam guardados. Para entrar de novo, cadastre o mesmo número.", "Confirmar", async()=>{
-    if (MODE.v==="demonstracao") await API.call("POST","/demo/reset",{}); API.token=null; store.del("token"); St.painel=null; St.msgs=[]; St.lastMsg=0; St.upload=null; render(); }));
+    if (MODE.v==="demonstracao") await API.call("POST","/demo/reset",{}); API.token=null; store.del(API.key()); St.painel=null; St.msgs=[]; St.lastMsg=0; St.upload=null; render(); }));
 }
 
 async function buy(ids){
   try{ const r = await API.call("POST","/api/app/compra", ids?{medicamentos:ids}:{}); toast(r.marcados?"Lembretes ativados. ⏰":"Nada para ativar."); await pollMsgs(true); await refresh(); render(); }catch(e){ toast(e.message); }
 }
 async function sendDoc(){
-  const U = St.upload; if (!U.file) return; U.phase="reading"; render();
+  const U = St.upload; if (!U.file && MODE.v!=="demonstracao") return; U.phase="reading"; render();
   try{
     let r;
     if (MODE.v==="servidor"){ const fd = new FormData(); fd.append("foto", await shrink(U.file)); fd.append("tipo", U.tipo); r = await API.call("POST","/api/app/documento", fd, true); }
@@ -703,7 +757,7 @@ function confirmSheet(t, txt, ok, fn){ sheet(`<h2>${esc(t)}</h2><p class="muted"
   el=>el.querySelector("#cOk").onclick=async()=>{ closeSheet(); try{ await fn(); }catch(e){ toast(e.message); } }); }
 
 /* ------------------------------------------------------------------ Dados */
-async function refresh(){ try{ St.painel = await API.call("GET","/api/app/painel"); }catch(e){ if (/Sessão/.test(e.message)){ API.token=null; store.del("token"); } } }
+async function refresh(){ try{ St.painel = await API.call("GET","/api/app/painel"); }catch(e){ if (/Sessão/.test(e.message)){ API.token=null; store.del(API.key()); } } }
 async function pollMsgs(silent){
   try{
     const novas = await API.call("GET","/api/app/mensagens?desde="+St.lastMsg);
@@ -720,7 +774,9 @@ async function pollMsgs(silent){
 }
 (async function boot(){
   await detectMode();
-  if (MODE.v==="demonstracao" && API.token && API.token!=="demo"){ API.token=null; }
+  if (store.get("token")==="demo") store.del("token"); // sobra de versões antigas da demonstração
+  API.token = store.get(API.key());
+  demoBar();
   if (MODE.v==="servidor" && "serviceWorker" in navigator){ try{ navigator.serviceWorker.register("/sw.js"); }catch(e){} }
   if (API.token){ await refresh(); await pollMsgs(true); }
   render();
